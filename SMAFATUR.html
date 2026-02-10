@@ -1,0 +1,309 @@
+DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Website SMA RAJU - Interaktif</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { scroll-behavior: smooth; }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url("https://images.unsplash.com/photo-1588072432836-e10032774350");
+            background-size: cover; background-position: center;
+            height: 90vh; color: white;
+        }
+        .card-jurusan { cursor: pointer; transition: 0.3s; }
+        .card-jurusan:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .hidden { display: none; }
+        #detail-view { min-height: 80vh; padding-top: 100px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#" onclick="showPage('main')">SMA RAJU</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('main')">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#profil" onclick="showPage('main')">Profil</a></li>
+                <li class="nav-item"><a class="nav-link" href="#jurusan" onclick="showPage('main')">Jurusan</a></li>
+                <li class="nav-item"><a class="nav-link" href="#berita" onclick="showPage('main')">Berita</a></li>
+                <li class="nav-item"><a class="nav-link" href="#kontak" onclick="showPage('main')">Kontak</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div id="main-view">
+    <section class="hero d-flex align-items-center" id="home">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">Selamat Datang di SMA RAJU</h1>
+            <p class="lead">Mencetak Generasi Unggul dan Berkarakter</p>
+            <a href="#profil" class="btn btn-light btn-lg mt-3">Lihat Profil</a>
+        </div>
+    </section>
+
+    <section class="py-5" id="profil">
+        <div class="container text-center">
+            <h2 class="mb-4">Profil Sekolah</h2>
+            <p>SMA RAJU adalah sekolah unggulan yang berfokus pada prestasi akademik dan pengembangan karakter siswa.</p>
+        </div>
+    </section>
+
+    <section class="bg-light py-5" id="jurusan">
+        <div class="container">
+            <h2 class="text-center mb-4">Jurusan</h2>
+            <div class="row text-center" id="listJurusan">
+                </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="berita">
+        <div class="container">
+            <h2 class="text-center mb-4">Berita Terbaru</h2>
+            <div class="row" id="listBerita"></div>
+        </div>
+    </section>
+</div>
+
+<div id="detail-view" class="container hidden">
+    <button class="btn btn-outline-primary mb-4" onclick="showPage('main')">← Kembali ke Beranda</button>
+    <div id="detail-content">
+        </div>
+</div>
+
+<section class="bg-primary text-white py-5" id="kontak">
+    <div class="container text-center">
+        <h2>Kontak Kami</h2>
+        <p>Email: info@smaRAJU.sch.id | Telp: 0812-3456-7890</p>
+    </div>
+</section>
+
+<footer class="bg-dark text-white text-center py-3">
+    © 2026 SMA RAJU | Website Sekolah
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // DATA JURUSAN
+    const dataJurusan = {
+        ipa: {
+            judul: "MIPA (Matematika dan Ilmu Pengetahuan Alam)",
+            deskripsi: "Jurusan IPA fokus pada penguasaan konsep alam, sains, dan teknologi. Cocok untuk kamu yang ingin menjadi Dokter, Insinyur, atau Ilmuwan.",
+            pelajaran: ["Fisika", "Kimia", "Biologi", "Matematika Peminatan"]
+        },
+        ips: {
+            judul: "IPS (Ilmu Pengetahuan Sosial)",
+            deskripsi: "Jurusan IPS mempelajari dinamika sosial, ekonomi, dan hukum. Sangat pas untuk calon Psikolog, Ekonom, atau Diplomat.",
+            pelajaran: ["Sosiologi", "Ekonomi", "Geografi", "Sejarah"]
+        },
+        bahasa: {
+            judul: "Bahasa dan Budaya",
+            deskripsi: "Fokus pada penguasaan bahasa asing dan pemahaman budaya dunia. Pilihan tepat untuk menjadi Sastrawan, Penerjemah, atau Jurnalis.",
+            pelajaran: ["Sastra Indonesia", "Antropologi", "Bahasa Inggris", "Bahasa Asing Lainnya"]
+        }
+    };
+
+    // DATA BERITA
+    const berita = [
+        { id: 0, judul: "Upacara Hari Pendidikan", isi: "Upacara berlangsung khidmat di lapangan sekolah dengan inspektur upacara Kepala Dinas Pendidikan.", tgl: "2 Mei 2026" },
+        { id: 1, judul: "Juara Lomba Sains", isi: "Siswa SMA CERDAS meraih juara tingkat provinsi dalam ajang Olimpiade Sains Nasional.", tgl: "15 Mei 2026" },
+        { id: 2, judul: "Penerimaan Siswa Baru", isi: "PPDB tahun ajaran baru telah dibuka secara daring mulai hari ini.", tgl: "1 Juni 2026" }
+    ];
+
+    // RENDER JURUSAN KE HALAMAN UTAMA
+    const listJurusan = document.getElementById("listJurusan");
+    Object.keys(dataJurusan).forEach(key => {
+        listJurusan.innerHTML += `
+            <div class="col-md-4 mb-3">
+                <div class="card card-jurusan p-4" onclick="viewDetailJurusan('${key}')">
+                    <h5 class="text-uppercase fw-bold">${key}</h5>
+                    <p>Klik untuk detail kurikulum</p>
+                </div>
+            </div>
+        `;
+    });
+
+    // RENDER BERITA KE HALAMAN UTAMA
+    const listBerita = document.getElementById("listBerita");
+    berita.forEach(item => {
+        listBerita.innerHTML += `
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm card-jurusan" onclick="viewDetailBerita(${item.id})">
+                    <div class="card-body">
+                        <h5 class="card-title">${item.judul}</h5>
+                        <p class="card-text text-muted small">${item.tgl}</p>
+                        <p class="card-text">${item.isi.substring(0, 50)}...</p>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+
+    // FUNGSI NAVIGASI
+    function showPage(page) {
+        if (page === 'main') {
+            document.getElementById("main-view").classList.remove("hidden");
+            document.getElementById("detail-view").classList.add("hidden");
+            window.scrollTo(0,0);
+        } else {
+            document.getElementById("main-view").classList.add("hidden");
+            document.getElementById("detail-view").classList.remove("hidden");
+            window.scrollTo(0,0);
+        }
+    }
+
+    // FUNGSI TAMPIL DETAIL JURUSAN
+    function viewDetailJurusan(key) {
+        const item = dataJurusan[key];
+        const detailContent = document.getElementById("detail-content");
+        
+        detailContent.innerHTML = `
+            <h1 class="display-5 fw-bold">${item.judul}</h1>
+            <hr>
+            <p class="lead">${item.deskripsi}</p>
+            <h4 class="mt-4">Mata Pelajaran Utama:</h4>
+            <ul class="list-group mb-5">
+                ${item.pelajaran.map(p => `<li class="list-group-item">${p}</li>`).join('')}
+            </ul>
+        `;
+        showPage('detail');
+    }
+
+    // FUNGSI TAMPIL DETAIL BERITA
+    function viewDetailBerita(id) {
+        const item = berita[id];
+        const detailContent = document.getElementById("detail-content");
+        
+        detailContent.innerHTML = `
+            <span class="badge bg-info mb-2">Berita Sekolah</span>
+            <h1 class="display-5 fw-bold">${item.judul}</h1>
+            <p class="text-muted small">Diposting pada: ${item.tgl}</p>
+            <hr>
+            <p style="font-size: 1.2rem; line-height: 1.8;">${item.isi} Semangat terus untuk seluruh siswa SMA CERDAS!</p>
+        `;
+        showPage('detail');
+    }
+</script>
+
+</body>
+</html>
+<li class="nav-item">
+    <a class="nav-link" href="#ekskul" onclick="showPage('main')">Ekstrakurikuler</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="#ppdb" onclick="showPage('main')">PPDB</a>
+</li>
+
+<section class="py-5" id="ekskul">
+    <div class="container">
+        <h2 class="text-center mb-4">Ekstrakurikuler</h2>
+        <div class="row" id="listEkskul"></div>
+    </div>
+</section>
+
+<script>
+const ekskul = [
+    {
+        id: 0,
+        nama: "Paskibra",
+        img: "https://i0.wp.com/selayarnews.com/wp-content/uploads/2023/08/IMG-20230817-WA0114.jpg?fit=1500%2C1000&ssl=1",
+        deskripsi: "Melatih kedisiplinan, kepemimpinan, dan jiwa nasionalisme."
+    },
+    {
+        id: 1,
+        nama: "Futsal",
+        img: "https://www.shutterstock.com/id/image-photo/futsal-ball-goal-net-indoor-soccer-2545282637?trackingId=2d4c8d59-da84-42e6-8bf7-3cd4cd7a4398&listId=searchResults",
+        deskripsi: "Meningkatkan kebugaran jasmani dan kerja sama tim."
+    },
+    {
+        id: 2,
+        nama: "Pramuka",
+        img: "https://pramukajakarta.id/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-18-at-11.26.14.jpeg",
+        deskripsi: "Membentuk karakter mandiri dan tangguh."
+    }
+];
+
+const listEkskul = document.getElementById("listEkskul");
+ekskul.forEach(item => {
+    listEkskul.innerHTML += `
+        <div class="col-md-4 mb-4">
+            <div class="card card-jurusan h-100" onclick="viewDetailEkskul(${item.id})">
+                <img src="${item.img}" class="card-img-top" height="220" style="object-fit:cover">
+                <div class="card-body text-center">
+                    <h5 class="fw-bold">${item.nama}</h5>
+                    <p class="text-muted">Klik untuk detail</p>
+                </div>
+            </div>
+        </div>
+    `;
+});
+
+function viewDetailEkskul(id) {
+    const item = ekskul[id];
+    document.getElementById("detail-content").innerHTML = `
+        <h1 class="fw-bold">${item.nama}</h1>
+        <img src="${item.img}" class="img-fluid rounded mb-4">
+        <p class="lead">${item.deskripsi}</p>
+    `;
+    showPage('detail');
+}
+</script>
+
+<section class="bg-light py-5" id="ppdb">
+    <div class="container text-center">
+        <h2 class="mb-4">PPDB Online</h2>
+        <p class="lead">Penerimaan Peserta Didik Baru Tahun Ajaran 2026/2027</p>
+
+        <div class="row mt-4">
+            <div class="col-md-3">📝 Daftar Online</div>
+            <div class="col-md-3">📤 Upload Berkas</div>
+            <div class="col-md-3">🧪 Seleksi</div>
+            <div class="col-md-3">🎓 Pengumuman</div>
+        </div>
+
+        <button class="btn btn-primary btn-lg mt-5" onclick="openPPDB()">
+            Daftar Sekarang
+        </button>
+    </div>
+</section>
+
+
+<div class="modal fade" id="ppdbModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Form Pendaftaran PPDB</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="form-control mb-2" placeholder="Nama Lengkap">
+        <input type="text" class="form-control mb-2" placeholder="Asal Sekolah">
+        <select class="form-control mb-2">
+            <option>Pilih Jurusan</option>
+            <option>IPA</option>
+            <option>IPS</option>
+            <option>Bahasa</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-success">Kirim Pendaftaran</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function openPPDB() {
+    const modal = new bootstrap.Modal(document.getElementById('ppdbModal'));
+    modal.show();
+}
+</script>
